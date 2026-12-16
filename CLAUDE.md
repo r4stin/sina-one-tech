@@ -7,7 +7,12 @@ React site presenting ONE Tech (content from otech.one, rewritten) to clients, i
 Assessed on: taste (visuals, copy), solidity (GDPR consent, validated form, real backend) and
 **extreme usability** — usable by non-technical people "without instructions". Clear CTAs, always obvious where you are.
 Deliverable: public GitHub repo + README (setup steps + ≤10-line rationale of choices). No deploy.
-Design direction: **"Who are you?"** audience switcher (Client / Investor / Partner) in the hero + step progress indicator.
+Design direction: **"The ONE line"** (approved; mockup: https://claude.ai/artifact/RTVFCuqRifLn3aJTReQHvS).
+A blue scribble over "Difficult?" straightens into one line, "Not for us."; that line is a metro map:
+sections are stations in the nav (orange dot = "you are here"), products are stops (KORE = live interchange).
+Tokens in `app/globals.css`: ink `#121628`, ballpoint blue `--primary #1D3FCC`, grid `--border #E4ECF6`,
+tram orange `--live #F27A1A` **only** for "you are here" / "live". Familjen Grotesk (headings), Atkinson Hyperlegible Next (body).
+Avoid: uppercase eyebrow labels, mono tags, `→` on buttons, numbered markers, card grids, fade-in on every section.
 
 ## Stack (approved — do not add deps without asking)
 Next.js 16 App Router · TypeScript · Tailwind v4 · shadcn/ui (Radix, `radix-nova`) · zod.
@@ -24,8 +29,8 @@ No react-hook-form, no i18n lib, no consent lib, no DB, no animation lib (CSS / 
 ## Folder structure
 ```
 app/            layout.tsx, page.tsx, globals.css, privacy/page.tsx, api/contact/route.ts
-components/     header, footer, hero, products, about, contact-form, consent-banner, analytics, lang-toggle
-components/ui/  shadcn generated — don't hand-edit unless necessary
+components/     header (+ Station, Logo), footer, hero, products (+ SectionHeading, NextStop), about, contact-form, consent-banner, analytics, lang-toggle
+components/ui/  shadcn generated — don't hand-edit unless necessary (button.tsx: bold 2px outline + `xl` size for the design)
 lib/            content.ts (EN+IT dictionary), i18n.tsx, consent.tsx, contact-schema.ts, utils.ts
 public/         mock-analytics.js
 data/           runtime submissions (gitignored)
@@ -48,11 +53,11 @@ data/           runtime submissions (gitignored)
 
 ## Commands
 ```
-npm install
-npm run dev        # http://localhost:3000
-npx tsc --noEmit   # type check
-npm run lint
-npm run build
+pnpm install
+pnpm dev           # http://localhost:3000
+pnpm exec tsc --noEmit   # type check
+pnpm lint
+pnpm build
 ```
 
 ## Implementation order (35 min budget)
