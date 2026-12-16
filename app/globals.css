@@ -139,6 +139,9 @@
     @apply font-sans scroll-smooth;
     scroll-padding-top: 7rem;
   }
+  p, li, label {
+    @apply text-pretty;
+  }
   h1, h2, h3 {
     @apply font-heading tracking-tight text-balance;
   }

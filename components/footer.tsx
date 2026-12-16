@@ -12,7 +12,7 @@ const socials = [
   { name: "YouTube", href: "https://www.youtube.com/@Onetech22" },
 ]
 
-const linkClass = "py-1 text-base text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4"
+const linkClass = "py-2.5 text-base text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4"
 
 export function Footer() {
   const { t } = useI18n()
@@ -26,14 +26,14 @@ export function Footer() {
           <p className="mt-3 max-w-xs text-base text-muted-foreground">{t.footer.tagline}</p>
           <p className="mt-3 text-base text-muted-foreground">{t.about.address}</p>
         </div>
-        <nav aria-label="Footer" className="flex flex-col items-start gap-2">
+        <nav aria-label="Footer" className="flex flex-col items-start">
           {sectionIds.map((id) => (
             <Link key={id} href={`/#${id}`} className={linkClass}>
               {t.nav.sections[id]}
             </Link>
           ))}
         </nav>
-        <div className="flex flex-col items-start gap-2">
+        <div className="flex flex-col items-start">
           <Link href="/privacy" className={linkClass}>
             {t.footer.privacy}
           </Link>

@@ -16,7 +16,7 @@ export function ConsentBanner() {
       role="dialog"
       aria-labelledby="consent-title"
       aria-describedby="consent-text"
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-3xl border-2 border-foreground bg-card p-5 shadow-2xl sm:p-6 animate-in fade-in slide-in-from-bottom-4 duration-500"
+      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl lg:bottom-6 lg:left-6 lg:right-auto lg:mx-0 lg:max-w-md rounded-3xl border-2 border-foreground bg-card p-5 shadow-2xl sm:p-6 animate-in fade-in slide-in-from-bottom-4 duration-500"
     >
       <div className="flex items-center gap-2">
         <CookieIcon className="size-5 text-primary" aria-hidden />

@@ -13,7 +13,7 @@ export function About() {
         <ul className="mt-10 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-12">
           {t.about.values.map((v) => (
             <li key={v.title} className="border-t-[5px] border-primary pt-5">
-              <h3 className="text-2xl font-bold tracking-[-0.02em] md:text-[28px]">{v.title}</h3>
+              <h3 className="text-2xl font-bold tracking-[-0.02em] lg:text-[28px]">{v.title}</h3>
               <p className="mt-2 text-base leading-relaxed md:text-[17px]">{v.text}</p>
             </li>
           ))}
