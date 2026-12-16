@@ -8,7 +8,7 @@ Assessed on: taste (visuals, copy), solidity (GDPR consent, validated form, real
 **extreme usability** — usable by non-technical people "without instructions". Clear CTAs, always obvious where you are.
 Deliverable: public GitHub repo + README (setup steps + ≤10-line rationale of choices). No deploy.
 Design direction: **"The ONE line"** (approved; mockup: https://claude.ai/artifact/RTVFCuqRifLn3aJTReQHvS).
-A blue scribble over "Difficult?" straightens into one line, "Not for us."; that line is a metro map:
+A blue scribble crosses out "It's a mess?" and straightens into one line, "It was." (IT: "È un casino? / Lo era."); that line is a metro map:
 sections are stations in the nav (orange dot = "you are here"), products are stops (KORE = live interchange).
 Tokens in `app/globals.css`: ink `#121628`, ballpoint blue `--primary #1D3FCC`, grid `--border #E4ECF6`,
 tram orange `--live #F27A1A` **only** for "you are here" / "live". Familjen Grotesk (headings), Atkinson Hyperlegible Next (body).

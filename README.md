@@ -30,9 +30,9 @@ Production build: `pnpm build && pnpm start`. Checks: `pnpm exec tsc --noEmit` a
 
 ## Why it looks and works like this
 
-1. **Idea:** ONE Tech's own line, "Difficult? Not for us.", drawn literally. A tangled scribble becomes one straight line, and that line becomes a metro map.
+1. **Idea:** the headline is the animation. A tangled scribble crosses out "It's a mess?" ("È un casino?") and straightens into one line: "It was." ("Lo era."). That line becomes a metro map.
 2. **Navigation as a metro line:** sections are stations, an orange dot says "you are here", and the products are stops. Anyone can read a metro map without instructions.
-3. **Easy for everyone:** Atkinson Hyperlegible type, text of 16px or more, 48px controls, errors that say how to fix them, focus moved to the first error and to the confirmation, reduced motion respected.
+3. **Easy for everyone:** Atkinson Hyperlegible type, text of 16px or more, tap targets of 44px or more, errors that say how to fix them, focus moved to the first error and to the confirmation, reduced motion respected.
 4. **GDPR:** only technical storage (language and the consent choice) before consent. Accept and Refuse look the same. Withdrawing consent reloads the page so the script is gone.
 5. **One zod schema** validates on both client and server. Its error messages are dictionary keys, so they show in both languages.
 6. **No i18n library:** a single typed dictionary, and TypeScript forces the Italian copy to match the English.

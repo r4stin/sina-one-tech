@@ -28,8 +28,8 @@ const en = {
   },
   hero: {
     kicker: "Software, AI and automation, made to measure in Milan.",
-    difficult: "Difficult?",
-    answer: "Not for us.",
+    mess: "It's a mess?",
+    answer: "It was.",
     text: "We build software, AI and automation that make complicated work simple. Made to measure for your industry, starting with Italian consumer credit, and ready in weeks rather than months.",
     cta: "Book a demo",
     secondary: "See our four products",
@@ -182,8 +182,8 @@ const it: Dictionary = {
   },
   hero: {
     kicker: "Software, AI e automazioni su misura, da Milano.",
-    difficult: "Difficile?",
-    answer: "Non per noi.",
+    mess: "È un casino?",
+    answer: "Lo era.",
     text: "Costruiamo software, AI e automazioni che rendono semplice il lavoro complicato. Su misura per il tuo settore, a partire dal credito al consumo italiano, e pronti in poche settimane invece che in mesi.",
     cta: "Prenota una demo",
     secondary: "Scopri i nostri quattro prodotti",

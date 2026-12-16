@@ -15,12 +15,12 @@ const display = Familjen_Grotesk({ variable: "--font-display", subsets: ["latin"
 
 export const metadata: Metadata = {
   title: "ONE Tech: software, AI and automation, made to measure",
-  description: "ONE Tech builds software, AI and automation made to measure for your industry. Difficult? Not for us.",
+  description: "ONE Tech builds software, AI and automation made to measure for your industry. It's a mess? It was.",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${display.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <I18nProvider>
           <ConsentProvider>
