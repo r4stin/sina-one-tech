@@ -30,11 +30,10 @@ Production build: `pnpm build && pnpm start`. Checks: `pnpm exec tsc --noEmit` a
 
 ## Why it looks and works like this
 
-1. **Idea:** the headline is the animation. A tangled scribble crosses out "It's a mess?" ("È un casino?") and straightens into one line: "It was." ("Lo era."). That line becomes a metro map.
-2. **Navigation as a metro line:** sections are stations, an orange dot says "you are here", and the products are stops. Anyone can read a metro map without instructions.
-3. **Easy for everyone:** Atkinson Hyperlegible type, text of 16px or more, tap targets of 44px or more, errors that say how to fix them, focus moved to the first error and to the confirmation, reduced motion respected.
-4. **GDPR:** only technical storage (language and the consent choice) before consent. Accept and Refuse look the same. Withdrawing consent reloads the page so the script is gone.
-5. **One zod schema** validates on both client and server. Its error messages are dictionary keys, so they show in both languages.
-6. **No i18n library:** a single typed dictionary, and TypeScript forces the Italian copy to match the English.
-7. **Few dependencies:** a Next.js API route is the backend, Radix provides the accessible menu and checkbox, and zod is the only extra package.
-8. **Trade-offs:** JSON-file storage fits a single server, so a real site would use a database. The policy uses `[placeholders]` for legal data rather than inventing it. ARGO, ALL MESSAGE and MILO are kept short because otech.one only gives their names and categories.
+1. **Idea:** the headline is the animation. A scribble crosses out "It's a mess?" and straightens into "It was.".
+2. **That line is the navigation:** a metro map. Sections are stations; an orange dot says "you are here".
+3. **Easy for everyone:** hyperlegible type, text of 16px+, tap targets of 44px+, errors that say how to fix them.
+4. **GDPR first:** nothing tracks before consent, Refuse looks exactly like Accept, withdrawing reloads the page.
+5. **One zod schema** checks the form on client and server. Its messages are keys, so both languages work.
+6. **Few dependencies:** an API route is the backend, Radix gives accessible widgets, zod is the only extra.
+7. **Trade-offs:** JSON-file storage (a database in production); `[placeholders]` instead of invented legal data.
