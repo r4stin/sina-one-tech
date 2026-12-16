@@ -1,8 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
-import { MenuIcon } from "lucide-react"
+import { usePathname, useRouter } from "next/navigation"
+import { useEffect, useRef, useState, type MouseEvent } from "react"
+import { MenuIcon, XIcon } from "lucide-react"
 import { LangToggle } from "@/components/lang-toggle"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
@@ -10,20 +11,23 @@ import { sectionIds, type SectionId } from "@/lib/content"
 import { useI18n } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-/** Which home section is in the middle of the viewport (null on other pages). */
+/** Which home section is in the middle of the viewport ("home" until measured; null on other pages). */
 function useActiveSection() {
+  const onHome = usePathname() === "/"
   const [active, setActive] = useState<SectionId | null>(null)
   useEffect(() => {
-    const elements = sectionIds.map((id) => document.getElementById(id)).filter((el) => el !== null)
-    if (!elements.length) return
+    if (!onHome) return
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id as SectionId)),
       { rootMargin: "-45% 0px -50% 0px" }
     )
-    elements.forEach((el) => observer.observe(el))
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
     return () => observer.disconnect()
-  }, [])
-  return active
+  }, [onHome])
+  return onHome ? (active ?? "home") : null
 }
 
 /** A metro station dot. Orange fill = "you are here" or "live". */
@@ -31,10 +35,19 @@ export function Station({ here, className }: { here?: boolean; className?: strin
   return <span aria-hidden className={cn("relative block shrink-0 rounded-full border-primary bg-background transition-colors", here && "bg-live", className)} />
 }
 
+/** The ONE ring. SVG, so it stays round and whole at any zoom; nudged down to sit on the text's optical centre. */
+function Ring() {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className="size-6 shrink-0 translate-y-[0.08em] overflow-visible text-primary">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="6" />
+    </svg>
+  )
+}
+
 export function Logo() {
   return (
-    <Link href="/#home" className="flex items-center gap-2.5 font-heading text-xl font-bold md:text-2xl">
-      <span aria-hidden className="size-6 rounded-full border-[6px] border-primary" />
+    <Link href="/#home" className="flex items-center gap-2.5 py-2 font-heading text-xl font-bold md:text-2xl">
+      <Ring />
       ONE Tech
     </Link>
   )
@@ -43,13 +56,22 @@ export function Logo() {
 export function Header() {
   const { t } = useI18n()
   const active = useActiveSection()
+  const router = useRouter()
+  // The menu locks page scroll while open, so a jump started inside it gets lost: close first, then jump.
+  const [menuOpen, setMenuOpen] = useState(false)
+  const target = useRef<SectionId | null>(null)
+  const jumpFromMenu = (e: MouseEvent, id: SectionId) => {
+    e.preventDefault()
+    target.current = id
+    setMenuOpen(false)
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
         {t.nav.skip}
       </a>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:h-22 md:px-8 lg:px-16">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:h-24 md:px-8 lg:px-16">
         <Logo />
 
         {/* The site is one metro line: each section is a station */}
@@ -74,22 +96,41 @@ export function Header() {
           <Button asChild size="lg" className="hidden lg:inline-flex">
             <Link href="/#contact">{t.nav.cta}</Link>
           </Button>
-          <Sheet>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="size-11 rounded-xl md:hidden" aria-label={t.nav.menu}>
                 <MenuIcon className="size-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
-              <SheetHeader>
-                <SheetTitle className="font-heading text-xl">ONE Tech</SheetTitle>
+            <SheetContent
+              side="right"
+              showCloseButton={false}
+              onCloseAutoFocus={(e) => {
+                if (!target.current) return
+                e.preventDefault()
+                router.push(`/#${target.current}`)
+                target.current = null
+              }}
+            >
+              <SheetHeader className="flex-row items-center justify-between px-5 pt-3">
+                <SheetTitle className="flex items-center gap-2.5 font-heading text-xl font-bold">
+                  <Ring />
+                  ONE Tech
+                </SheetTitle>
+                <SheetClose asChild>
+                  <Button variant="ghost" size="icon" className="size-11 rounded-xl" aria-label={t.nav.close}>
+                    <XIcon className="size-6" />
+                  </Button>
+                </SheetClose>
               </SheetHeader>
-              <nav aria-label={t.nav.main} className="relative flex flex-col gap-2 px-4">
-                <span aria-hidden className="absolute bottom-7 left-[26px] top-7 w-1 rounded-full bg-primary" />
-                {sectionIds.map((id) => (
-                  <SheetClose asChild key={id}>
+              <nav aria-label={t.nav.main} className="flex flex-col gap-6 px-4">
+                <div className="relative flex flex-col gap-2">
+                  <span aria-hidden className="absolute bottom-7 left-[18px] top-7 w-1 rounded-full bg-primary" />
+                  {sectionIds.map((id) => (
                     <Link
+                      key={id}
                       href={`/#${id}`}
+                      onClick={(e) => jumpFromMenu(e, id)}
                       aria-current={active === id ? "location" : undefined}
                       className="flex items-center gap-4 rounded-xl px-2 py-3 text-xl font-bold hover:bg-accent"
                     >
@@ -99,13 +140,13 @@ export function Header() {
                         {active === id && <span className="ml-2 text-sm font-medium text-live-ink">{t.nav.here}</span>}
                       </span>
                     </Link>
-                  </SheetClose>
-                ))}
-                <SheetClose asChild>
-                  <Button asChild size="xl" className="mt-4">
-                    <Link href="/#contact">{t.nav.cta}</Link>
-                  </Button>
-                </SheetClose>
+                  ))}
+                </div>
+                <Button asChild size="xl">
+                  <Link href="/#contact" onClick={(e) => jumpFromMenu(e, "contact")}>
+                    {t.nav.cta}
+                  </Link>
+                </Button>
               </nav>
             </SheetContent>
           </Sheet>
