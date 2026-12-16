@@ -5,8 +5,10 @@ import { ConsentBanner } from "@/components/consent-banner"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { ConsentProvider } from "@/lib/consent"
+import { notFound } from "next/navigation"
+import { isLocale } from "@/lib/content"
 import { I18nProvider } from "@/lib/i18n"
-import "./globals.css"
+import "../globals.css"
 
 // Atkinson Hyperlegible: designed for maximum legibility, for readers of every age and eyesight.
 // No metric overrides exist for it in next/font, so skip the generated fallback (avoids a build warning).
@@ -18,11 +20,19 @@ export const metadata: Metadata = {
   description: "ONE Tech builds software, AI and automation made to measure for your industry. It's a mess? It was.",
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+// Both languages are prerendered; proxy.ts picks one per visitor, so the first paint is already in their language.
+export function generateStaticParams() {
+  return [{ locale: "en" }, { locale: "it" }]
+}
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params
+  // proxy.ts only ever rewrites to en/it; anything else (e.g. /robots.txt, which skips the proxy) is a real 404.
+  if (!isLocale(locale)) notFound()
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${display.variable} antialiased`}>
+    <html lang={locale} data-scroll-behavior="smooth" className={`${sans.variable} ${display.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
-        <I18nProvider>
+        <I18nProvider initialLocale={locale}>
           <ConsentProvider>
             <Header />
             <main id="main" className="flex-1">

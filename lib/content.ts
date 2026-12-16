@@ -1,6 +1,7 @@
 import type { ErrorKey, Topic } from "@/lib/contact-schema"
 
 export type Locale = "en" | "it"
+export const isLocale = (value: string): value is Locale => value === "en" || value === "it"
 
 export const sectionIds = ["home", "products", "about", "contact"] as const
 export type SectionId = (typeof sectionIds)[number]
@@ -157,7 +158,7 @@ const en = {
       {
         title: "Cookies and local storage",
         body: [
-          "Technical (always on): your browser's local storage remembers your language and your cookie choice. They don't track you and need no consent.",
+          "Technical (always on): if you pick a language with IT / EN, a “locale” cookie remembers it for a year, so pages open in that language. Your browser's local storage remembers your cookie choice. Neither tracks you, so they need no consent.",
           "Analytics (only with your consent): if you click “Accept analytics”, we load an analytics script. If you refuse, it is never loaded.",
           "You can change your mind at any time with “Cookie preferences” at the bottom of every page.",
           "Note: on this demo site the analytics script is a placeholder that only writes a line in the browser console.",
@@ -312,7 +313,7 @@ const it: Dictionary = {
       {
         title: "Cookie e archiviazione locale",
         body: [
-          "Tecnici (sempre attivi): l'archiviazione locale del browser ricorda la lingua e la tua scelta sui cookie. Non ti tracciano e non richiedono consenso.",
+          "Tecnici (sempre attivi): se scegli una lingua con IT / EN, un cookie “locale” la ricorda per un anno, così le pagine si aprono in quella lingua. L'archiviazione locale del browser ricorda la tua scelta sui cookie. Nessuno dei due ti traccia, quindi non serve il consenso.",
           "Analisi (solo con il tuo consenso): se clicchi “Accetta analisi”, carichiamo uno script di analisi. Se rifiuti, non viene mai caricato.",
           "Puoi cambiare idea in qualsiasi momento con “Preferenze cookie” in fondo a ogni pagina.",
           "Nota: in questo sito dimostrativo lo script di analisi è un segnaposto che scrive solo una riga nella console del browser.",

@@ -21,14 +21,19 @@ No react-hook-form, no i18n lib, no consent lib, no DB, no animation lib (CSS / 
 ## Architecture
 - `/` one-page: Hero → Products → About → Contact. `/privacy`: privacy + cookie policy.
 - `POST /api/contact`: validate with shared zod schema → append to `data/submissions.json` + `console.log` → `201 {ok:true}` | `400 {ok:false, errors}` | `500`.
-- State: two React contexts only — `I18nProvider` (`locale`, localStorage, default from `navigator.language`)
+- Language: both locales are prerendered under `app/[locale]/`; `proxy.ts` rewrites `/x` → `/{en|it}/x` from the
+  `locale` cookie (set by the IT/EN toggle), else `Accept-Language`. URLs never show the locale; `/en/...` is a 404.
+  So the first paint is already in the right language (no flash, no layout shift). For "which page am I on" use
+  `useSelectedLayoutSegment()`, not `usePathname()` (that is `/en` while prerendering but `/` in the browser).
+- State: two React contexts only — `I18nProvider` (`locale`, initial value from the server)
   and `ConsentProvider` (`'accepted' | 'refused' | null`, localStorage). Everything else is local state.
 - `Analytics` loads `public/mock-analytics.js` **only** when consent is `accepted`; refusing after accepting reloads the page.
 - Footer "Cookie preferences" link reopens the banner. Accept and Refuse have equal visual weight.
 
 ## Folder structure
 ```
-app/            layout.tsx, page.tsx, globals.css, privacy/page.tsx, api/contact/route.ts
+app/            [locale]/{layout,page,privacy/page}.tsx, globals.css, api/contact/route.ts
+proxy.ts        picks the language per request (rewrite, same URL)
 components/     header (+ Station, Logo), footer, hero, products (+ SectionHeading, NextStop), about, contact-form, consent-banner, analytics, lang-toggle
 components/ui/  shadcn generated — don't hand-edit unless necessary (button.tsx: bold 2px outline + `xl` size for the design)
 lib/            content.ts (EN+IT dictionary), i18n.tsx, consent.tsx, contact-schema.ts, utils.ts

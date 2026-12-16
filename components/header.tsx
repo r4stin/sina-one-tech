@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { useRouter, useSelectedLayoutSegment } from "next/navigation"
 import { useEffect, useRef, useState, type MouseEvent } from "react"
 import { MenuIcon, XIcon } from "lucide-react"
 import { LangToggle } from "@/components/lang-toggle"
@@ -13,7 +13,8 @@ import { cn } from "@/lib/utils"
 
 /** Which home section is in the middle of the viewport ("home" until measured; null on other pages). */
 function useActiveSection() {
-  const onHome = usePathname() === "/"
+  // Not usePathname(): the page is prerendered at /en or /it and served at /, so server and browser would disagree.
+  const onHome = useSelectedLayoutSegment() === null
   const [active, setActive] = useState<SectionId | null>(null)
   useEffect(() => {
     if (!onHome) return

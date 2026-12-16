@@ -1,28 +1,26 @@
 "use client"
 
-import { createContext, useContext, useEffect } from "react"
+import { createContext, useContext, useEffect, useState } from "react"
 import { content, type Dictionary, type Locale } from "@/lib/content"
-import { useLocalStorage } from "@/lib/utils"
 
 type I18n = { locale: Locale; setLocale: (locale: Locale) => void; t: Dictionary }
 
 const I18nContext = createContext<I18n | null>(null)
 
-const browserLocale = () => (navigator.language.toLowerCase().startsWith("it") ? "it" : "en")
-
-export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [stored, setStored] = useLocalStorage("locale", browserLocale)
-  const locale: Locale = stored === "it" ? "it" : "en"
+export function I18nProvider({ initialLocale, children }: { initialLocale: Locale; children: React.ReactNode }) {
+  const [locale, setLocaleState] = useState(initialLocale)
 
   useEffect(() => {
     document.documentElement.lang = locale
   }, [locale])
 
-  return (
-    <I18nContext.Provider value={{ locale, setLocale: setStored, t: content[locale] }}>
-      {children}
-    </I18nContext.Provider>
-  )
+  function setLocale(next: Locale) {
+    // proxy.ts reads it, so the next page load is served in this language.
+    document.cookie = `locale=${next}; path=/; max-age=31536000; SameSite=Lax`
+    setLocaleState(next)
+  }
+
+  return <I18nContext.Provider value={{ locale, setLocale, t: content[locale] }}>{children}</I18nContext.Provider>
 }
 
 export function useI18n() {
