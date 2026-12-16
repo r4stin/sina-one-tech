@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ONE Tech website
 
-## Getting Started
+A bilingual (Italian / English) one-page site for ONE Tech, built for the front-end React technical task.
+Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui (Radix) and zod.
 
-First, run the development server:
+## Run it
+
+Requires Node.js 20.9 or newer and [pnpm](https://pnpm.io).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production build: `pnpm build && pnpm start`. Checks: `pnpm exec tsc --noEmit` and `pnpm lint`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Try it
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Cookie banner:** it opens on the first visit. Nothing is tracked until you choose. "Accept analytics" loads a mock script that writes one line in the browser console. "Refuse" loads nothing. You can change your choice under "Cookie preferences" in the footer.
+2. **Language:** use IT / EN in the header. The first visit follows your browser's language.
+3. **Form:** submit it empty to see the errors, then send a real message. The server checks the data again, prints it in the terminal and appends it to `data/submissions.json`.
+4. **Privacy and cookie policy:** `/privacy`.
 
-## Learn More
+| What | Where |
+| --- | --- |
+| Copy (IT + EN) | `lib/content.ts` |
+| Form, shared validation | `components/contact-form.tsx`, `lib/contact-schema.ts` |
+| Backend | `app/api/contact/route.ts` |
+| Consent | `lib/consent.tsx`, `components/consent-banner.tsx`, `components/analytics.tsx` |
 
-To learn more about Next.js, take a look at the following resources:
+## Why it looks and works like this
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Idea:** ONE Tech's own line, "Difficult? Not for us.", drawn literally. A tangled scribble becomes one straight line, and that line becomes a metro map.
+2. **Navigation as a metro line:** sections are stations, an orange dot says "you are here", and the products are stops. Anyone can read a metro map without instructions.
+3. **Easy for everyone:** Atkinson Hyperlegible type, text of 16px or more, 48px controls, errors that say how to fix them, focus moved to the first error and to the confirmation, reduced motion respected.
+4. **GDPR:** only technical storage (language and the consent choice) before consent. Accept and Refuse look the same. Withdrawing consent reloads the page so the script is gone.
+5. **One zod schema** validates on both client and server. Its error messages are dictionary keys, so they show in both languages.
+6. **No i18n library:** a single typed dictionary, and TypeScript forces the Italian copy to match the English.
+7. **Few dependencies:** a Next.js API route is the backend, Radix provides the accessible menu and checkbox, and zod is the only extra package.
+8. **Trade-offs:** JSON-file storage fits a single server, so a real site would use a database. The policy uses `[placeholders]` for legal data rather than inventing it. ARGO, ALL MESSAGE and MILO are kept short because otech.one only gives their names and categories.
