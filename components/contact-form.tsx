@@ -30,7 +30,7 @@ function fieldError(values: Values, field: ContactField) {
 
 function Field({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: ReactNode }) {
   return (
-    <div className="grid gap-2">
+    <div className="grid content-start gap-2">
       <Label htmlFor={id} className="text-base font-bold">
         {label}
         {hint && <span className="font-normal text-muted-foreground">({hint})</span>}

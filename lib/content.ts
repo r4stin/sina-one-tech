@@ -93,6 +93,7 @@ const en = {
     errors: {
       required: "This field is required.",
       email: "Enter a valid email, like name@company.com.",
+      tooLong: "That's too long. Please shorten it.",
       messageShort: "Please write at least 10 characters.",
       messageLong: "Please keep it under 2,000 characters.",
       privacy: "Please tick the box so we can reply to you.",
@@ -247,6 +248,7 @@ const it: Dictionary = {
     errors: {
       required: "Questo campo è obbligatorio.",
       email: "Inserisci un'email valida, ad esempio nome@azienda.it.",
+      tooLong: "È troppo lungo, accorcialo un po'.",
       messageShort: "Scrivi almeno 10 caratteri.",
       messageLong: "Resta sotto i 2.000 caratteri.",
       privacy: "Spunta la casella così possiamo risponderti.",
