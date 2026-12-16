@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { useI18n } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-export const textLink = "font-bold text-primary underline-offset-4 hover:underline"
+const textLink = "font-bold text-primary underline-offset-4 hover:underline"
 
 export function SectionHeading({ title, text }: { title: string; text?: string }) {
   return (
