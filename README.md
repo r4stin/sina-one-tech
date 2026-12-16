@@ -12,7 +12,7 @@ pnpm install
 pnpm dev        # http://localhost:3000
 ```
 
-Production build: `pnpm build && pnpm start`. Checks: `pnpm exec tsc --noEmit` and `pnpm lint`.
+Production build: `pnpm build && pnpm start`. Checks: `pnpm exec next typegen && pnpm exec tsc --noEmit` (typegen creates the route types Next generates) and `pnpm lint`.
 
 ## Try it
 
