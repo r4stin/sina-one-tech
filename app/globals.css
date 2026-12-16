@@ -91,25 +91,31 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/* Night notebook: ink-navy paper, a lighter ballpoint blue, same tram orange. Text colours pass WCAG AA on it. */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  color-scheme: dark;
+  --background: #0d1120;
+  --foreground: #e8ecf7;
+  --card: #141a2e;
+  --card-foreground: #e8ecf7;
+  --popover: #141a2e;
+  --popover-foreground: #e8ecf7;
+  --primary: #7d96ff;
+  --primary-foreground: #0d1120;
+  --secondary: #1a2036;
+  --secondary-foreground: #e8ecf7;
+  --muted: #1a2036;
+  --muted-foreground: #a7aec2;
+  --accent: #1c2442;
+  --accent-foreground: #c3d0ff;
+  --destructive: #ff7a7a;
+  --border: #232a43;
+  --input: #6b7491;
+  --ring: #7d96ff;
+  --pencil: #8a93ab;
+  --live: #f27a1a;
+  --live-soft: #3b2412;
+  --live-ink: #ffa95e;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

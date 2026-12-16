@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible_Next, Familjen_Grotesk } from "next/font/google"
 import { Analytics } from "@/components/analytics"
 import { ConsentBanner } from "@/components/consent-banner"
 import { Footer } from "@/components/footer"
+import { HashScroll } from "@/components/hash-scroll"
 import { Header } from "@/components/header"
 import { ConsentProvider } from "@/lib/consent"
 import { notFound } from "next/navigation"
@@ -20,6 +21,10 @@ export const metadata: Metadata = {
   description: "ONE Tech builds software, AI and automation made to measure for your industry. It's a mess? It was.",
 }
 
+// Runs before the first paint, so a dark page never flashes light. Same rule as components/theme-toggle.tsx:
+// the visitor's choice, else their system setting.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`
+
 // Both languages are prerendered; proxy.ts picks one per visitor, so the first paint is already in their language.
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "it" }]
@@ -30,8 +35,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
   // proxy.ts only ever rewrites to en/it; anything else (e.g. /robots.txt, which skips the proxy) is a real 404.
   if (!isLocale(locale)) notFound()
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className={`${sans.variable} ${display.variable} antialiased`}>
+    // suppressHydrationWarning: the theme script adds "dark" to <html> before React hydrates.
+    <html lang={locale} data-scroll-behavior="smooth" className={`${sans.variable} ${display.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
+        <HashScroll />
         <I18nProvider initialLocale={locale}>
           <ConsentProvider>
             <Header />

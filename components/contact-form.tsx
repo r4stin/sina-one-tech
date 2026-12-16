@@ -9,7 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { topics, validateContact, type ContactField, type ContactResponse, type FieldErrors, type Topic } from "@/lib/contact-schema"
+import { topics, validateContact, type ContactField, type ContactInput, type ContactResponse, type FieldErrors, type Topic } from "@/lib/contact-schema"
 import { useI18n } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -55,7 +55,7 @@ export function ContactForm() {
   const [values, setValues] = useState<Values>(initialValues)
   const [errors, setErrors] = useState<FieldErrors>({})
   const [status, setStatus] = useState<Status>("idle")
-  const [sentTo, setSentTo] = useState("")
+  const [sent, setSent] = useState<ContactInput | null>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const successRef = useRef<HTMLHeadingElement>(null)
 
@@ -92,7 +92,7 @@ export function ContactForm() {
       })
       const data = (await res.json()) as ContactResponse
       if (data.ok) {
-        setSentTo(result.data.email)
+        setSent(result.data)
         setValues(initialValues)
         setErrors({})
         setStatus("success")
@@ -145,8 +145,32 @@ export function ContactForm() {
                 {t.contact.success.title}
               </h3>
               <p className="mt-3 text-lg text-muted-foreground">
-                {t.contact.success.before} <strong className="text-foreground">{sentTo}</strong> {t.contact.success.after}
+                {t.contact.success.before} <strong className="text-foreground">{sent?.email}</strong> {t.contact.success.after}
               </p>
+              {sent && (
+                // Exactly what the server stored (data/submissions.json), so nobody has to wonder what was sent.
+                <div className="mt-6 w-full rounded-2xl bg-muted p-5">
+                  <h4 className="font-bold">{t.contact.success.received}</h4>
+                  <dl className="mt-3 grid gap-x-6 gap-y-2 text-base sm:grid-cols-[auto_1fr]">
+                    {(
+                      [
+                        [f.name, sent.name],
+                        [f.email, sent.email],
+                        [f.company, sent.company],
+                        [f.topic, t.contact.topics[sent.topic]],
+                        [f.message, sent.message],
+                      ] as const
+                    ).map(([label, value]) =>
+                      value ? (
+                        <div key={label} className="contents">
+                          <dt className="text-muted-foreground">{label}</dt>
+                          <dd className="whitespace-pre-line break-words">{value}</dd>
+                        </div>
+                      ) : null
+                    )}
+                  </dl>
+                </div>
+              )}
               <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                 <Button size="xl" onClick={() => setStatus("idle")}>
                   {t.contact.success.again}

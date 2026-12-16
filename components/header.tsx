@@ -5,6 +5,7 @@ import { useRouter, useSelectedLayoutSegment } from "next/navigation"
 import { useEffect, useRef, useState, type MouseEvent } from "react"
 import { MenuIcon, XIcon } from "lucide-react"
 import { LangToggle } from "@/components/lang-toggle"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { sectionIds, type SectionId } from "@/lib/content"
@@ -93,7 +94,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2 md:gap-4">
-          <LangToggle />
+          <div className="flex items-center">
+            <ThemeToggle />
+            <LangToggle />
+          </div>
           <Button asChild size="lg" className="hidden lg:inline-flex">
             <Link href="/#contact">{t.nav.cta}</Link>
           </Button>
@@ -110,7 +114,9 @@ export function Header() {
               onCloseAutoFocus={(e) => {
                 if (!target.current) return
                 e.preventDefault()
-                router.push(`/#${target.current}`)
+                // Same hash as now: the router won't scroll, so do it here.
+                if (location.pathname === "/" && location.hash === `#${target.current}`) document.getElementById(target.current)?.scrollIntoView()
+                else router.push(`/#${target.current}`)
                 target.current = null
               }}
             >

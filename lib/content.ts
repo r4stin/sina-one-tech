@@ -26,6 +26,7 @@ const en = {
     main: "Main",
     where: "Where you are",
     language: "Language",
+    darkTheme: "Dark theme",
   },
   hero: {
     kicker: "Software, AI and automation, made to measure in Milan.",
@@ -109,6 +110,7 @@ const en = {
       after: "as soon as possible.",
       again: "Send another message",
       top: "Back to the top",
+      received: "What we received",
     },
   },
   consent: {
@@ -181,6 +183,7 @@ const it: Dictionary = {
     main: "Principale",
     where: "Dove sei",
     language: "Lingua",
+    darkTheme: "Tema scuro",
   },
   hero: {
     kicker: "Software, AI e automazioni su misura, da Milano.",
@@ -264,6 +267,7 @@ const it: Dictionary = {
       after: "il prima possibile.",
       again: "Invia un altro messaggio",
       top: "Torna all'inizio",
+      received: "Cosa abbiamo ricevuto",
     },
   },
   consent: {
