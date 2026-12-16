@@ -144,6 +144,13 @@
   html {
     @apply font-sans scroll-smooth;
     scroll-padding-top: 7rem;
+    /* Ballpoint-blue ink everywhere: scrollbar, selection, text caret. Native cursor kept on purpose (usability). */
+    scrollbar-color: var(--primary) var(--secondary);
+    caret-color: var(--primary);
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
   p, li, label {
     @apply text-pretty;

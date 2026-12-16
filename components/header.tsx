@@ -20,7 +20,13 @@ function useActiveSection() {
   useEffect(() => {
     if (!onHome) return
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id as SectionId)),
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return
+          setActive(e.target.id as SectionId)
+          // Keep the URL in step with the scroll; pass history.state through so Next's router isn't confused.
+          if (location.hash !== `#${e.target.id}`) history.replaceState(history.state, "", `#${e.target.id}`)
+        }),
       { rootMargin: "-45% 0px -50% 0px" }
     )
     sectionIds.forEach((id) => {
@@ -40,7 +46,7 @@ export function Station({ here, className }: { here?: boolean; className?: strin
 /** The ONE ring. SVG, so it stays round and whole at any zoom; nudged down to sit on the text's optical centre. */
 function Ring() {
   return (
-    <svg aria-hidden viewBox="0 0 24 24" className="size-6 shrink-0 translate-y-[0.08em] overflow-visible text-primary">
+    <svg aria-hidden viewBox="0 0 24 24" className="size-6 shrink-0 overflow-visible text-primary">
       <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="6" />
     </svg>
   )

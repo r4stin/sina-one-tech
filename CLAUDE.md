@@ -11,7 +11,7 @@ Design direction: **"The ONE line"** (approved; mockup: https://claude.ai/artifa
 A blue scribble crosses out "It's a mess?" and straightens into one line, "It was." (IT: "È un casino? / Lo era."); that line is a metro map:
 sections are stations in the nav (orange dot = "you are here"), products are stops (KORE = live interchange).
 Tokens in `app/globals.css`: ink `#121628`, ballpoint blue `--primary #1D3FCC`, grid `--border #E4ECF6`,
-tram orange `--live #F27A1A` **only** for "you are here" / "live". Familjen Grotesk (headings), Atkinson Hyperlegible Next (body).
+tram orange `--live #F27A1A` **only** for "you are here" / "live". Schibsted Grotesk (headings), Atkinson Hyperlegible Next (body).
 Avoid: uppercase eyebrow labels, mono tags, `→` on buttons, numbered markers, card grids, fade-in on every section.
 
 ## Stack (approved — do not add deps without asking)
