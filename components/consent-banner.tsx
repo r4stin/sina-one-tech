@@ -32,10 +32,10 @@ export function ConsentBanner() {
       </p>
       {/* GDPR: refusing must be as easy as accepting, so both buttons look and weigh the same */}
       <div className="mt-5 grid grid-cols-2 gap-3">
-        <Button size="lg" variant="outline" onClick={() => choose("refused")}>
+        <Button size="lg" variant="outline" className="h-auto min-h-12 whitespace-normal px-3 py-2" onClick={() => choose("refused")}>
           {t.consent.refuse}
         </Button>
-        <Button size="lg" variant="outline" onClick={() => choose("accepted")}>
+        <Button size="lg" variant="outline" className="h-auto min-h-12 whitespace-normal px-3 py-2" onClick={() => choose("accepted")}>
           {t.consent.accept}
         </Button>
       </div>

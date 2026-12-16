@@ -15,7 +15,7 @@ export function Hero() {
         <p className="text-base text-muted-foreground md:text-xl">{t.hero.kicker}</p>
 
         {/* The idea of the whole site: a tangled scribble that turns into one clean line */}
-        <div className="relative mt-6 text-[clamp(2.75rem,13vw,9.75rem)] md:mt-8">
+        <div className="relative mt-6 text-[clamp(2.75rem,min(13vw,19svh),9.75rem)] md:mt-8">
           <h1 className="font-semibold leading-none tracking-[-0.035em]">
             <span className="relative block w-fit text-pencil">
               {t.hero.mess}

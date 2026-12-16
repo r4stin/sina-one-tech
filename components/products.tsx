@@ -7,6 +7,7 @@ import { Station } from "@/components/header"
 import { KORE_URL } from "@/components/hero"
 import { Button } from "@/components/ui/button"
 import { useI18n } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
 
 export const textLink = "font-bold text-primary underline-offset-4 hover:underline"
 
@@ -20,9 +21,9 @@ export function SectionHeading({ title, text }: { title: string; text?: string }
 }
 
 /** "Next stop: …": every section tells you where the line goes next. */
-export function NextStop({ href, children }: { href: string; children: ReactNode }) {
+export function NextStop({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <Link href={href} className={`mt-12 -mb-2 inline-flex items-center gap-2.5 py-2 text-lg lg:mt-14 ${textLink}`}>
+    <Link href={href} className={cn("mt-12 -mb-2 inline-flex items-center gap-2.5 py-2 text-lg lg:mt-14", textLink, className)}>
       <ArrowDownIcon className="size-[22px]" strokeWidth={2.5} aria-hidden />
       {children}
     </Link>
@@ -45,18 +46,18 @@ export function Products() {
           {/* KORE is live: the big orange interchange */}
           <article className="relative flex gap-4.5 lg:block">
             <Station here className="size-8 border-[6px] lg:size-[42px] lg:border-[7px]" />
-            <div>
+            <div className="min-w-0">
               <p className="lg:mt-5.5">
-                <span className="rounded-full bg-live-soft px-3 py-1 text-[13px] font-bold text-live-ink lg:text-sm">{kore.live}</span>
+                <span className="inline-block rounded-2xl bg-live-soft px-3 py-1 leading-snug text-[13px] font-bold text-live-ink lg:text-sm">{kore.live}</span>
               </p>
               <h3 className="mt-3 text-[46px] font-bold leading-none tracking-[-0.03em] lg:text-[60px]">KORE</h3>
               <p className="mt-3 text-xl font-medium leading-snug lg:text-[23px]">{kore.tagline}</p>
               <p className="mt-3 max-w-[30rem] text-base leading-relaxed text-foreground/80 lg:text-[17px]">{kore.description}</p>
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row lg:mt-6 lg:gap-3">
-                <Button asChild size="lg">
+                <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal py-2.5 text-balance">
                   <Link href="#contact">{kore.demo}</Link>
                 </Button>
-                <Button asChild size="lg" variant="outline">
+                <Button asChild size="lg" variant="outline" className="h-auto min-h-12 whitespace-normal py-2.5 text-balance">
                   <a href={KORE_URL} target="_blank" rel="noopener noreferrer">
                     {kore.visit}
                   </a>
@@ -68,7 +69,7 @@ export function Products() {
           {t.products.stops.map((stop) => (
             <article key={stop.id} className="relative flex gap-4.5 lg:block">
               <Station className="mx-1 mt-1 size-6 border-[5px] lg:ml-1.5 lg:mt-1.5 lg:size-[30px] lg:border-[6px]" />
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-3xl font-bold leading-tight tracking-[-0.02em] lg:mt-7 lg:text-[26px] xl:text-3xl">{stop.name}</h3>
                 <p className="mt-0.5 text-[15px] text-muted-foreground lg:text-base">{stop.category}</p>
                 <p className="mt-2 text-base leading-relaxed lg:mt-3 lg:text-[17px]">{stop.description}</p>
@@ -82,7 +83,7 @@ export function Products() {
           ))}
         </div>
 
-        <NextStop href="#about">{t.products.next}</NextStop>
+        <NextStop href="#about" className="ml-[4.5px] lg:ml-0">{t.products.next}</NextStop>
       </div>
     </section>
   )

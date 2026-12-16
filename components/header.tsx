@@ -67,7 +67,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b bg-background">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
         {t.nav.skip}
       </a>
@@ -104,6 +104,7 @@ export function Header() {
             </SheetTrigger>
             <SheetContent
               side="right"
+              className="data-[side=right]:w-[85%]"
               showCloseButton={false}
               onCloseAutoFocus={(e) => {
                 if (!target.current) return
@@ -137,7 +138,7 @@ export function Header() {
                       <Station here={active === id} className="size-6 border-[5px]" />
                       <span>
                         {t.nav.sections[id]}
-                        {active === id && <span className="ml-2 text-sm font-medium text-live-ink">{t.nav.here}</span>}
+                        {active === id && <span className="ml-2 text-sm font-medium whitespace-nowrap text-live-ink">{t.nav.here}</span>}
                       </span>
                     </Link>
                   ))}

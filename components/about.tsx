@@ -18,8 +18,8 @@ export function About() {
             </li>
           ))}
         </ul>
-        <p className="mt-10 flex items-center gap-2 text-base text-muted-foreground">
-          <MapPinIcon className="size-5 shrink-0 text-primary" aria-hidden /> {t.about.address}
+        <p className="mt-10 flex items-start gap-2 text-base text-muted-foreground">
+          <MapPinIcon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden /> {t.about.address}
         </p>
         <NextStop href="#contact">{t.about.next}</NextStop>
       </div>

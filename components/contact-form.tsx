@@ -43,8 +43,8 @@ function Field({ id, label, hint, error, children }: { id: string; label: string
 
 function ErrorText({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <p id={id} className="flex items-center gap-1.5 text-sm font-medium text-destructive">
-      <AlertCircleIcon className="size-4 shrink-0" aria-hidden /> {children}
+    <p id={id} className="flex items-start gap-1.5 text-sm font-medium text-destructive">
+      <AlertCircleIcon className="mt-0.5 size-4 shrink-0" aria-hidden /> {children}
     </p>
   )
 }
@@ -147,7 +147,7 @@ export function ContactForm() {
               <p className="mt-3 text-lg text-muted-foreground">
                 {t.contact.success.before} <strong className="text-foreground">{sentTo}</strong> {t.contact.success.after}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                 <Button size="xl" onClick={() => setStatus("idle")}>
                   {t.contact.success.again}
                 </Button>
@@ -173,12 +173,12 @@ export function ContactForm() {
 
               <fieldset className="grid gap-2" aria-describedby={errors.topic ? "field-topic-error" : undefined}>
                 <legend className="mb-2 text-base font-bold">{f.topic}</legend>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid gap-2 sm:flex sm:flex-wrap">
                   {topics.map((topic, i) => (
                     <label
                       key={topic}
                       className={cn(
-                        "cursor-pointer rounded-xl border-2 border-input px-4 py-2.5 text-base font-bold transition-colors hover:border-primary/60 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
+                        "cursor-pointer rounded-xl border-2 border-input px-4 py-2.5 text-center text-base font-bold transition-colors hover:border-primary/60 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
                         values.topic === topic && "border-primary bg-accent text-accent-foreground",
                         errors.topic && "border-destructive/60"
                       )}
